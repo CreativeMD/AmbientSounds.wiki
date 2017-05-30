@@ -113,7 +113,7 @@ Ambient-Selectors are properties which can be used to determine if a region, dim
 
 AmbientSounds will scan all biomes around the player (if the biome is further away the volume will be decreased). All of the following properties are depending on biomes.
 
-Additionally, the `biome-selector` of the dimension will determine if biomes properties should be active and which volume modifier they will have. In our example the overworld (`surface`) has a `biome-selector`, which is bound to the region surface, which means none of biomes will not be active if you are standing in a cave or flying above the earth. Most likely you don't have to change anything about that, so just ignore it if you don't need it.
+Additionally, the `biome-selector` of the dimension will determine if biomes properties can be active and which volume modifier they will have. In our example the overworld (`surface`) has a `biome-selector` bound to the region `surface`, which means none of biomes will not be active if the player is standing in a cave or flying above the earth. Most likely you don't have to change anything about that, so just ignore it if you don't need it.
 
 * **top-block (string)**: _The top block of a biome. Examples: plains, forest, savanna have minecraft:grass, while desert has minecraft:sand as a top block._
 * **treesPerChunk (equations)**: _How many trees a biome will generate per tree. Useful to separate a forest from other biomes._
