@@ -107,7 +107,7 @@ To prevent any sort of confusion let me show you a few examples:
 
 ## Ambient-Selectors
 
-Ambient-Selectors are properties which can be used for example determine if a region is active or not. They can be used for regions, dimension `biome-selector` or sounds directly (we will get to those later).
+Ambient-Selectors are properties which can be used to determine if a region, dimension `biome-selector` or sounds are active or not.
 
 ### Bound to biome
 
