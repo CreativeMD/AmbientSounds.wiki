@@ -15,6 +15,8 @@ If you are not known to the basics of programming or have never worked with json
   * text in quotes. Example: `"A random text"`
 * Array
   * basically multiple things within brackets separated by a comma. Example: `[ "first random text", "second", "something else" ]`
+* Equations
+  * Every part starts with either **`=`**, **`>`**, **`>=`**, **`<`** or **`<=`** followed by a number. There can be multiple parts, but all of them have to to be separated by a `&`. The given number will be compared to the property. Example: `"temperature": ">0.5&<=1"`. In our example the temperature of the biome is `0.75`, which will produce the following condition: If `0.75` is greater than `0.5` and smaller or equal than `1` return true.
 
 ## Dimensions
 
@@ -63,42 +65,141 @@ If you have not specified any selector, the dimension will always be active if n
   ],
 ```
 
-The rest is still WIP, will be available soon.
+## Regions (ambient selector)
 
-## Regions
+Regions are the second layer and should help you to group areas of the game in a sensible way. Every region requires a unique `name` as shown below.
 
-* name (string)
-* variants (selector array)
+### Examples
+To prevent any sort of confusion let me show you a few examples:
+
+```json
+  "regions": [
+    {
+      "name": "jungle",
+      "biomes": [ "jungle", "sacred springs", "tropical", "bamboo forest", "encalyptus forest", "overgrown cliffs" ],
+      "temperature": ">0.5"
+    },
+    {
+      "name": "surface",
+      "position": {
+        "relativePosition": ">=-10&<=20",
+        "fadeValue": "5"
+      }
+    },
+    {
+      "name": "plains",
+      "variants": [
+        {
+          "biomes": [ "plains", "chaparral", "fen", "field", "flower", "grass", "oasis", "tundra", "mushroom island", "darklands" ],
+          "bad-regions": [ "forest", "savanna" ]
+        },
+        {
+          "top-block": "minecraft:grass",
+          "treesPerChunk": "<=4",
+          "bad-regions": [ "ocean", "forest", "savanna", "highland", "nether" ]
+        }
+      ]
+    },
+  ],
+```
 
 ## Ambient-Selectors
 
-* position (position object)
-* top-block (string)
-* treesPerChunk (equations)
-* temperature (equations)
-* biomes (string array)
-* regions (string array)
-* bad-regions (string array)
-* isStorming (boolean)
-* isRaining (boolean)
-* underwater (boolean)
+Ambient-Selectors are properties which can be used for example determine if a region is active or not. They can be used for regions, dimension `biome-selector` or sounds directly (we will get to those later).
+
+### Bound to biome
+
+AmbientSounds will scan all biomes around the player (if the biome is further away the volume will be decreased). All of the following properties are depending on biomes. Additionally, the `biome-selector` of the dimension will determine if biomes properties should be active and which volume modifier they should have. In our example the overworld (`surface`) has a `biome-selector`, which is bound to the region surface, which means none of biomes will not be active if you are standing in a cave or flying above the earth. Most likely you don't have to change anything about that, so just ignore it if you don't need it.
+
+* **top-block (string)**: _The top block of a biome. Examples: plains, forest, savanna have minecraft:grass, while desert has minecraft:sand as a top block._
+* **treesPerChunk (equations)**: _How many trees a biome will generate per tree. Useful to separate a forest from other biomes._
+* **temperature (equations)**: _Might be useful to take a look at [Minecraft Wiki](http://minecraft.gamepedia.com/Biome) to find out the temperature of a specific biome._
+* **biomes (string array)**: _This will check if the name of the biome contains any of the specified strings. Placeholder symbol `*` is allowed as well (used for Extreme*Hills*). Examples can be found above._
+
+### Miscellaneous
+* **regions (string array)**: _Required regions which need to be active. _
+* **bad-regions (string array)**: _All of the specified regions have to be inactive._
+* **isStorming (boolean)**: _If `true` it will be active if it is storming and inactive if it is not storming, if `false` it will be the other way around._
+* **isRaining (boolean)**: _If `true` it will be active if it is raining and inactive if it is not raining, if `false` it will be the other way around._
+* **underwater (boolean)**: _If `true` it will be active if the player is underwater and inactive if the player is not underwater, if `false` it will be the other way around._
+* **position**: _The `surface` region can be used as an example._
+  * **relativePosition (integer)**: _The relative height to the surface (it will be zero if the player is standing on the surface, negative if he is in a cave and positive if he is in the air). Height is measured in blocks._
+  * **absolutePosition (integer)**: _The absolute y coordinate of the player. A Minecraft world goes from 0 to 255. Height is measured in blocks._
+  * **fadeValue (float)**: ![](http://i.imgur.com/fnni0VZ.png)
+* **variants (ambient selector array)**: An array of more selectors. Can be useful if there are more ways to describe one area as shown in the `plains` region above. If one of these variants are active this property will be active as well.
 
 ## Sounds
 
-* source (string)
-* selector (selector, selector array)
-* volume (float)
-* day (float)
-* night (float)
-* full (boolean)
-* minPause (integer)
-* maxPause (integer)
+Sounds are the third and last layer of the engine.
 
-## Position
+### Properties
 
-* relativePosition (integer)
-* absolutePosition (integer)
-* fadeValue (float)
+* **source (string)**: _Can be any kind of source (also minecraft vanilla ones)._
+* **selector (ambient-selector, ambient-selector array)**: _Can either be just one ambient-selector or multiple (as shown below)_
+* **volume (float)**: _Volume multiplicator. A decimal number in between `0.0` and `1.0`._
+* **day (float)**: _Volume multiplicator if it is day. A decimal number in between `0.0` and `1.0`._
+* **night (float)**: _Volume multiplicator if it is night. A decimal number in between `0.0` and `1.0`._
+* **full (boolean)**: _If the sound is full, it will consume the biome for every other `full` sounds. Meaning they can't use this biome anymore. Used to make sure only one bird sound will be played at a time._
+* **minPause (integer)**: _The sound will still loop, but pause for the given time. This is the minimum pause time. Time is measured in ticks._
+* **maxPause (integer)**: _The sound will still loop, but pause for the given time. This is the maximum pause time. Time is measured in ticks._
 
+### Examples
 
-Will be available soon.
+```json
+  "sounds": [
+    {
+      "source": "ambientsounds:suspense.cave",
+      "selector": {
+        "regions": [ "cave" ]
+      },
+      "full": true
+    },
+    {
+      "source": "ambientsounds:water.beach",
+      "selector": {
+        "regions": [ "beach" ],
+        "temperature": ">0"
+      },
+      "volume": 0.3,
+      "full": true
+    },
+    {
+      "source": "ambientsounds:animals.wolf.wolf",
+      "selector": {
+        "regions": [ "plains", "savanna" ],
+        "temperature": ">1&<=2"
+      },
+      "minPause": 10,
+      "maxPause": 200,
+      "day": 0,
+      "night": 1
+    }
+  ]
+```
+
+Those properties can also be added to one of the selectors, so they will be applied if those are active. Note that the engine does not try to find the `best` solution possible, but instead only takes the first one which returns true.
+
+```json
+  "sounds": [
+    {
+      "source": "ambientsounds:animals.cricket.cricket",
+      "selector": [
+        {
+          "regions": [ "plains", "savanna" ],
+          "temperature": ">0.1&<=1.5"
+        },
+        {
+          "regions": [ "forest" ],
+          "temperature": ">0.1&<=1.5",
+          "volume": 0.5
+        }
+      ],    
+      "day": 0.23,
+      "night": 0.10
+    }
+  ]
+```
+
+## Last words
+
+Again I highly recommend to take a look at the [original engine](https://github.com/CreativeMD/AmbientSounds/blob/1.11/src/main/resources/assets/ambientsounds/engine.json). If you want to report any mistake or if you have some ideas how i could improve this tutorial feel free to tell me them. Anyway hope I could explain you how to create your own engine and I wish you a lot of fun experimenting with the system.
