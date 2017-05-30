@@ -1,6 +1,8 @@
 # Setting up your own engine
 
-AmbientSounds 2 offers you to create your own configuration. From small changes to complete different scenarios, everything should possible. The library might be expanded even further if people request so. This tutorial explains you how everything works. The original engine can be found [here](https://github.com/CreativeMD/AmbientSounds/blob/1.11/src/main/resources/assets/ambientsounds/engine.json). You can replace it by using a resourcepack including the `assets/ambientsounds/engine.json` file. Feel free to send me your own engine. Anyway let's get started.
+AmbientSounds 2 offers you to create your own configuration. From small changes to complete different scenarios, everything is possible. The library might be expanded even further if people request so.
+
+This tutorial should introduce you into the system. The original from AmbientSounds engine can be found [here](https://github.com/CreativeMD/AmbientSounds/blob/1.11/src/main/resources/assets/ambientsounds/engine.json). You can replace it by using a resourcepack which includes a`assets/ambientsounds/engine.json` file and share it with your friends (or include it in your modpack). You can also send it to me, so I can add it to my curseforge page. Anyway let's get started.
 
 ## Types
 
