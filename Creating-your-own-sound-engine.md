@@ -38,7 +38,7 @@ If you have not specified any selector, the dimension will always be active if n
 * **rain (boolean)**: _True means it is always raining, while false means it is never raining. Used for Hell and The End._
 * **storm (boolean)**: _True means it is always storming, while false means it is never storming. Used for Hell and The End._
 * **average-height (float)**: _Will set the average-height to a constant number. The average-height is the distance between the player and the surface. Used for Hell and The End to avoid cave sounds by setting it to zero, which means the player is always standing on the top._
-* **biome-selector (ambient-selector)**: _Those will be explained down [here](#ambient-selectors). The selector will determine if the `biomes` property is active and what volume multiplicator it has. Normally you want it to be the region surface._
+* **biome-selector (ambient-selector)**: Selectors will be explained down [here](#ambient-selectors). The selector will determine if the `biomes` property is active and what volume multiplicator it has. Normally you want it to be the region surface._
 
 ### Example
 
