@@ -20,7 +20,7 @@ If you are not known to the basics of programming or have never worked with json
 
 ## Dimensions
 
-This is the first layer of the engine. It determines the general environment settings. Vanilla minecraft has 3 dimensions (the end, hell and overworld), but it also possible to support mod added ones.
+This is the first layer of the engine. It determines the general environment settings. Vanilla minecraft has 3 dimensions (the end, hell (Nether) and overworld), but it also possible to support mod added ones.
 
 ### Selectors
 
