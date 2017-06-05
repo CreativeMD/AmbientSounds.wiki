@@ -146,6 +146,9 @@ Sounds are the third and last layer of the engine.
 * **full (boolean)**: _If the sound is full, it will consume the biome for every other `full` sounds. Meaning they can't use this biome anymore. Used to make sure only one bird sound will be played at a time._
 * **minPause (integer)**: _The sound will still loop, but pause for the given time. This is the minimum pause time. Time is measured in ticks._
 * **maxPause (integer)**: _The sound will still loop, but pause for the given time. This is the maximum pause time. Time is measured in ticks._
+* **fade (float)**: _Default is 0.002. The sound will increase/ decrease it's volume by this given amount._
+* **fadeIn (float)**: _Default is 0.002. The sound will increase it's volume by this given amount. If this property does not exists the `fade` value will be taken instead._
+* **fadeOut (float)**: _Default is 0.002. The sound will decrease it's volume by this given amount. If this property does not exists the `fade` value will be taken instead._
 
 ### Examples
 
