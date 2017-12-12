@@ -129,6 +129,10 @@ Additionally, the `biome-selector` of the dimension will determine if biomes pro
 * **isStorming (boolean)**: _If `true` it will be active if it is storming and inactive if it is not storming, if `false` it will be the other way around._
 * **isRaining (boolean)**: _If `true` it will be active if it is raining and inactive if it is not raining, if `false` it will be the other way around._
 * **underwater (boolean)**: _If `true` it will be active if the player is underwater and inactive if the player is not underwater, if `false` it will be the other way around._
+* **underwater-pitch (object)**: _Allows you to pitch a sound depending on how deep underwater the player is._
+  * **min (float)**: _Default is 0.5. The lowest pitch value possible._
+  * **max (float)**: _Default is 2. The highest>  pitch value possible._
+  * **pitchPerBlock (float)**: _Default is 0.3. Rate at which the pitch will change depending on the depth (per block)._
 * **position**: _The `surface` region can be used as an example._
   * **relativePosition (integer)**: _The relative height to the surface (it will be zero if the player is standing on the surface, negative if he is in a cave and positive if he is in the air). Height is measured in blocks._
   * **absolutePosition (integer)**: _The absolute y coordinate of the player. A Minecraft world goes from 0 to 255. Height is measured in blocks._
