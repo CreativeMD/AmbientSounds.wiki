@@ -119,6 +119,9 @@ Additionally, the `biome-selector` of the dimension will determine if biomes pro
 * **treesPerChunk (equations)**: _How many trees a biome will generate per tree. Useful to separate a forest from other biomes._
 * **temperature (equations)**: _Might be useful to take a look at [Minecraft Wiki](http://minecraft.gamepedia.com/Biome) to find out the temperature of a specific biome._
 * **biomes (string array)**: _This will check if the name of the biome contains any of the specified strings. Placeholder symbol `*` is allowed as well (used for Extreme*Hills*). Examples can be found above._
+* **bad-biomes (string array)**: _If the player is not inside in any of the given biome (works in the same way as biomes)._
+* **dimensions (string/integer array)**: _Checks for the dimension name or the dimension id and will return true if the player is in any of the given dimensions._
+* **bad-dimensions (string/integer array)**: _Checks for the dimension name or the dimension id and will return false if the player is in any of the given dimensions._
 
 ### Miscellaneous
 * **regions (string array)**: _Required regions which need to be active. _
