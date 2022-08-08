@@ -1,5 +1,3 @@
-THIS TUTORIAL IS WAY OUTDATED. I will try to rework it soon.
-
 # Setting up your own engine
 
 AmbientSounds 3 offers you to create your own configuration. From small changes to complete different scenarios, everything is possible. The library might be expanded even further if people request so.
