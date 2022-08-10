@@ -22,12 +22,12 @@ AmbientSounds also includes a way to detect blocks or a combination of blocks. T
 
 You do not need to know everything to do certain things. So the question is what are trying to do.
 
-# Simple Modifications (easy)
-### Add/ Modify dimension
-### Add/ Modify features
-### Add/ Modify region
-### Add/ Modify sound
+## Simple Modifications (easy)
+* Add/ Modify dimension
+* Add/ Modify features
+* Add/ Modify region
+* Add/ Modify sound
 
-# New engine (hard)
+## New engine (hard)
 
 If you want to create your own engine, you will have to do everything from scratch. Read through all the pages and look at the built in engine to get an idea how things work. Once you learned that you are good to do your own thing.
