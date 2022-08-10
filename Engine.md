@@ -4,6 +4,15 @@ You can find everything related to the engine here.
 
 ## config.json
 
+```json
+{
+    "default-engine": "basic",
+    "engines": [
+        "basic"
+    ]
+}
+```
+
 ## Definition
 
 ```json
