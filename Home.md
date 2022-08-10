@@ -2,7 +2,7 @@ AmbientSounds is a framework in Minecraft for playing sounds in various situatio
 
 # Engine
 
-An engine defines which sounds should be played when and how loud. Furthermore it determines how often the environment should be scanned, the size of air-pocket scan and a lot more. Find more information about it in the dedicated page for [Engines](engine).
+An engine defines which sounds should be played when and how loud. Furthermore it determines how often the environment should be scanned, the size of air-pocket scan and a lot more. Find more information about it in the dedicated page for [engines](Engine).
 
 # Three Layers (Dimension, Region, Sound)
 
