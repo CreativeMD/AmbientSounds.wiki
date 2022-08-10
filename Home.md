@@ -1,4 +1,24 @@
-AmbientSounds is a framework in Minecraft for playing sounds in various situation. Additionally it ships its own engine, which determines which sound to play when. Good news, all of it is customizable. The built in engine can be modified or an entirely new one can be created by a resourcepack. This wiki will to give an overview of how it works.
+AmbientSounds is a framework in Minecraft for playing sounds in various situation. Good news, all of it is customizable. The built in engine can be modified or an entirely new engine can be created using resourcepacks. This should provide you an overview of all the things you need to know in order to get started.
+
+# Engine
+
+An engine defines which sounds should be played when and how loud. Furthermore it determines how often the environment should be scanned, the size of air-pocket scan and a lot more.
+
+# Three Layers (Dimension, Region, Sound)
+
+In order to know which sounds to play there 3 layers of groups.
+
+1. The top layer is a dimension. An engine provides a list of dimensions to choose from, but only one can be active at the same time. A dimension influences the detection of biomes, rain and some other things.
+
+2. The second level are regions. Multiple regions can be active at the some time. Each region defines conditions if these are meet the region is active.
+
+3. Sounds are the bottom layer. Each active region provides a list of sounds to be played. The sounds can have conditions as well.
+
+# Features
+
+AmbientSounds also includes a way to detect blocks or a combination of blocks. These are called features. A tree is for example a feature. All of them can be custom defined and used as a condition for regions and sounds. To make it simple I can define a feature called `tree` and make the region `forest` depend on it, so it is only active if the feature `tree` can be found.
+
+# How to get started
 
 You do not need to know everything to do certain things. So the question is what are trying to do.
 
