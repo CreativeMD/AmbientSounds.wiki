@@ -1,5 +1,7 @@
 AmbientSounds is a framework in Minecraft for playing sounds in various situation. Good news, all of it is customizable. The built in engine can be modified or an entirely new engine can be created using resourcepacks. This should provide you an overview of all the things you need to know in order to get started.
 
+You need to understand the basics of a resourcepack first in order to follow the tutorial, so I highly recommend to inform yourself about that before starting here.
+
 # Engine
 
 An engine defines which sounds should be played when and how loud. Furthermore it determines how often the environment should be scanned, the size of air-pocket scan and a lot more. Find more information about it in the dedicated page for [engines](Engine).
