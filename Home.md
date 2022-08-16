@@ -1,6 +1,6 @@
 AmbientSounds is a framework in Minecraft for playing sounds in various situation. Good news, all of it is customizable. The built in engine can be modified or an entirely new engine can be created using resourcepacks. This should provide you an overview of all the things you need to know in order to get started.
 
-You need to understand the basics of a resourcepack first in order to follow the tutorial, so I highly recommend to inform yourself about that before starting here.
+You need to understand the basics of a resourcepack and the json format first in order to follow the tutorial. I highly recommend to inform yourself about these two things before starting here.
 
 # Engine
 
