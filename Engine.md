@@ -75,6 +75,65 @@ The biome scan works in the exact same way as the average height scan, but inste
 
 # Air pocket scan
 
+This scan is used to detect if the player is in a small room, large hall or outside. Furthermore, it detects the blocks in the surrounding. Here is an example of how it looks like. Notice the tree even though it is close enough is never detected because there is no air connection to the player.
+![image](https://user-images.githubusercontent.com/1353495/191936033-dcd2cd63-43eb-45bb-b0dd-30facfb175e9.png)
+
+The scan is handled off thread and there are several parameters to adjust it as you please.
+
+The `air-pocket-count` (default is `50000`) limits how many blocks will be scanned at maximum. The higher the number the longer the longer the scan will take.
+
+`air-pocket-distance` (default is `13`) is used to determine whether the playing is standing in an open or closed area. Only blocks lower or equal the distance of `13` will be considered as air around the player. Once the scan is complete the counted air will be divided by the highest possible air count based on the given distance.
+
+If we refer back to the image above, there are 55 blocks to be considered air (only air with a distance of 13 or lower). A `air-pocket-distance` of `13` can have `3003` blocks of air at maximum. If we divide these two values, we get the percentage of air around the player, which is: `found / possible = 55 / 3003 = 0.0183 = 1.83 %`. This will be considered a closed area in the default engine.
+
+Air pocket scan is also used to scan the blocks around the player. Therefore, every adjacent block is considered:
+
+![image](https://user-images.githubusercontent.com/1353495/191936645-236b2b2a-9b99-44f7-9af8-f59cd09e51e0.png)
+
+If we count the scanned blocks it would look like this.
+Material|Count
+---|---
+stone|32
+diorite|5
+water|2
+
+But there is a problem. If you want to implement a water sound for example, which is supposed to play if water is around. A block of water 100 meters away would have the same impact as a water block next to the player. As you can imagine this is not a good way to tell water is around or not. To get around this issue there are so called `air-pocket-groups`. Basically, it is a priority system. Blocks nearby should be more important than blocks far away.
+
+You can define these groups like so:
+```json
+    "air-pocket-groups": [
+        {
+            "distance": 5,
+            "weight": 10
+        },
+        {
+            "distance": 5,
+            "weight": 5
+        },
+        {
+            "distance": 5,
+            "weight": 2
+        },
+        {
+            "distance": 10,
+            "weight": 1
+        }
+    ],
+```
+
+The result will look like this. In the header is the distance and below the weight.
+
+![image](https://user-images.githubusercontent.com/1353495/191940948-7a9831dd-460b-4694-85bc-993b983c0094.png)
+
+A stone at a distance of `1-5` will be considered as 10x stone blocks and a stone block `15` meters away as 2x stone blocks. If we now use this we can get some different results:
+
+Material|Count
+---|---
+stone|
+diorite|
+water|
+
+
 ```json
     "air-pocket-count": 50000,
     "air-pocket-distance": 13,
