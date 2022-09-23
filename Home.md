@@ -8,7 +8,7 @@ An engine defines which sounds should be played when and how loud. Furthermore i
 
 # Features & Blockgroups
 
-AmbientSounds also includes a way to detect blocks or a combination of blocks. These are called features. A tree is for example a feature. All of them can be custom defined and used as a condition for regions and sounds. To make it simple I can define a feature called `tree` and make the region `forest` depend on it, so it is only active if the feature `tree` can be found. You can find more about it [here](Feature & Blockgroup).
+AmbientSounds also includes a way to detect blocks or a combination of blocks. These are called features. A tree is for example a feature. All of them can be custom defined and used as a condition for regions and sounds. To make it simple I can define a feature called `tree` and make the region `forest` depend on it, so it is only active if the feature `tree` can be found. You can find more about it [here](Feature and Blockgroup).
 
 # Three Layers (Dimension, Region, Sound)
 
