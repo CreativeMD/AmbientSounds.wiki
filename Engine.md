@@ -127,41 +127,19 @@ The result will look like this. In the header is the distance and below the weig
 
 A stone at a distance of `1-5` will be considered as 10x stone blocks and a stone block `15` meters away as 2x stone blocks.
 
-![image](https://user-images.githubusercontent.com/1353495/191941323-d7c630c1-3015-4ed2-8f99-5c19f9980b6b.png)
+![image](https://user-images.githubusercontent.com/1353495/191951654-f03a90e6-c849-4fe5-bc10-5426f75c4b28.png)
 
-If we now use this we can get some different results:
+With these new rules applied the result looks like this.
 
 Material|Count
 ---|---
-stone|
-diorite|
-water|
-
-
-```json
-    "air-pocket-count": 50000,
-    "air-pocket-distance": 13,
-    "air-pocket-groups": [
-        {
-            "distance": 5,
-            "weight": 10
-        },
-        {
-            "distance": 5,
-            "weight": 5
-        },
-        {
-            "distance": 5,
-            "weight": 2
-        },
-        {
-            "distance": 10,
-            "weight": 1
-        }
-    ],
-```
+stone|242
+diorite|30
+water|10
 
 # Solids
+
+Some blocks are not considered to be solid, but can block sound nonetheless. This list is used to define blocks that should be considered being solid even though they are not. Each entry is written in the [block format](Block-Format).
 
 ```json
     "solids": [
@@ -173,6 +151,8 @@ water|
 
 # Biome-types
 
+Biome types are used to define special rules in a `dimension` for all regions that use one of these types.
+
 ```json
     "biome-types": [
         "surface",
@@ -181,7 +161,11 @@ water|
     "default-biome-type": "surface"
 ```
 
+The `default-biome-type` is used when no biome type in defined. For example, the `surface` biome type is used to make sure it can only play when the player is at the surface. While underground biomes can play everywhere as long the biome is close.
+
 # Fade settings
+
+Determines how fast a sound can fade in and out. The lower the value the longer it will take. This can be done for the `volume` and `pitch`. These settings can also be changed by the user using the command `/cmdclientconfig`.
 
 ```json
     "fade-volume": "0.005",
