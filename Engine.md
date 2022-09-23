@@ -125,7 +125,11 @@ The result will look like this. In the header is the distance and below the weig
 
 ![image](https://user-images.githubusercontent.com/1353495/191940948-7a9831dd-460b-4694-85bc-993b983c0094.png)
 
-A stone at a distance of `1-5` will be considered as 10x stone blocks and a stone block `15` meters away as 2x stone blocks. If we now use this we can get some different results:
+A stone at a distance of `1-5` will be considered as 10x stone blocks and a stone block `15` meters away as 2x stone blocks.
+
+![image](https://user-images.githubusercontent.com/1353495/191941323-d7c630c1-3015-4ed2-8f99-5c19f9980b6b.png)
+
+If we now use this we can get some different results:
 
 Material|Count
 ---|---
