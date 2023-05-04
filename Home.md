@@ -22,7 +22,7 @@ In order to know which sounds to play there 3 layers of groups.
 
 # How to get started
 
-You do not need to know everything to do certain things. So the question is what are trying to do.
+You do not need to know everything to do certain things. So, the question is what you are trying to do.
 
 ## Simple Modifications (easy)
 * Add/ Modify dimension
