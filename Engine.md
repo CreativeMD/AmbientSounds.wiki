@@ -25,7 +25,7 @@ This file is located in `assets/ambientsounds/` and stores some basic informatio
 
 ## Definition
 
-The engine itself is located in a subfolder. In the case of `basic` that is `assets/ambientsounds/basic/`. It is good practice to look at the `basic` engine to get an idea of how things work ([source](https://github.com/CreativeMD/AmbientSounds/blob/1.19/src/main/resources/assets/ambientsounds/basic/engine.json)).
+The engine itself is located in a subfolder. In the case of `basic` that is `assets/ambientsounds/basic/`. It is good practice to look at the `basic` engine to get an idea of how things work ([source](https://github.com/CreativeMD/AmbientSounds/blob/1.20/src/main/resources/assets/ambientsounds/basic/engine.json)).
 
 Every engine folder must contain the file `engine.json`, which must include the name and version at least:
 ```json
