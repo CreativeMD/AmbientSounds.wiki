@@ -143,9 +143,9 @@ Some blocks are not considered to be solid, but can block sound nonetheless. Thi
 
 ```json
     "solids": [
-        "t->doors",
-        "t->impermeable",
-        "t->stairs"
+        "#minecraft:doors",
+        "#minecraft:impermeable",
+        "#minecraft:stairs"
     ],
 ```
 
