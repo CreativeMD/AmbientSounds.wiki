@@ -6,15 +6,11 @@ You can select by block name. Make sure to include the entire name, also the nam
 
 # Tag
 
-Select by tag is also an option. Simply add `t->` in front of the name. Example: `t->logs` will include all blocks which are part of the `logs` blocktag.
+Select by tag is also an option. Simply add `#` in front of the name (the same formatting as vanilla tags). Example: `#minecraft:logs` will include all blocks which are part of the `logs` blocktag.
 
 # Property
 
-Furthermore properties can be defined. Example `persistent=false`. This will only include blocks which have the given property and the exact defined value. So the example will only include blocks which have the property `persistent` and the value `false` for it. All other blocks will be left out.
-
-# And
-
-You can also combine multiple statements using an `&`. All defined conditions must be meet in order for the block to be included. An example is `t->leaves&p->persistent=false` which only includes leaves which are not placed by the player.
+Furthermore properties can be defined. Example `#minecraft:leaves[persistent=false]`. This will only include blocks which have the given property and the exact defined value. So the example will only include blocks which have the property `persistent` and the value `false` for it. All other blocks will be left out. You can define multiple properties by separating them with a comma.
 
 # Retrieve information about a block
 
