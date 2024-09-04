@@ -16,7 +16,7 @@ In order to know which sounds to play there 3 layers of groups.
 
 1. [Dimension](Dimension-%28first-layer%29): An engine provides a list of dimensions to choose from, but only one can be active at the same time. A dimension influences the detection of biomes, rain and some other things.
 
-2. [Region](Region-%28second-layer%29): Multiple regions can be active at the some time. Each region defines conditions if these are meet the region is active.
+2. [Region](Region-%28second-layer%29): Multiple regions can be active at the same time. Each region defines conditions if these are meet the region is active.
 
 3. [Sound](Sound-%28third-layer%29): Each active region provides a list of sounds to be played. The sounds can have conditions as well.
 
