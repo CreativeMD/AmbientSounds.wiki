@@ -75,18 +75,18 @@ The biome scan works in the exact same way as the average height scan, but inste
 
 # Air pocket scan
 
-This scan is used to detect if the player is in a small room, large hall or outside. Furthermore, it detects the blocks in the surrounding. Here is an example of how it looks like. Notice the tree even though it is close enough is never detected because there is no air connection to the player.
-![image](https://user-images.githubusercontent.com/1353495/191936033-dcd2cd63-43eb-45bb-b0dd-30facfb175e9.png)
-
+This scan scans the surrounding area of the player to consider whether the player is standing inside a small room or is outside. Furthermore it is used to detect nearby blocks.
 The scan is handled off thread and there are several parameters to adjust it as you please.
 
 The `air-pocket-count` (default is `50000`) limits how many blocks will be scanned at maximum. The higher the number the longer the longer the scan will take.
 
-`air-pocket-distance` (default is `13`) is used to determine whether the playing is standing in an open or closed area. Only blocks lower or equal the distance of `13` will be considered as air around the player. Once the scan is complete the counted air will be divided by the highest possible air count based on the given distance.
+The scan starts at the players location and scan through air until a block is found. Notice the tree even though it is close enough is never detected because there is no air connection to the player.
 
-If we refer back to the image above, there are 55 blocks to be considered air (only air with a distance of 13 or lower). A `air-pocket-distance` of `13` can have `3003` blocks of air at maximum. If we divide these two values, we get the percentage of air around the player, which is: `found / possible = 55 / 3003 = 0.0183 = 1.83 %`. This will be considered a closed area in the default engine.
+![image](https://user-images.githubusercontent.com/1353495/191936033-dcd2cd63-43eb-45bb-b0dd-30facfb175e9.png)
 
-Air pocket scan is also used to scan the blocks around the player. Therefore, every adjacent block is considered:
+# Blocks
+
+Blocks connected to your "air pocket" are considered:
 
 ![image](https://user-images.githubusercontent.com/1353495/191936645-236b2b2a-9b99-44f7-9af8-f59cd09e51e0.png)
 
@@ -136,6 +136,26 @@ Material|Count
 stone|242
 diorite|30
 water|10
+
+## Air
+
+The air pocket scan is also used for the air condition. It basically defines how much space there is around the player and is used for example in caves to play different sounds when being in a large room. The value is between `0` (when the player is standing in a small tunnel) and `1` (when being outside or inside a large room). You can also use the debug screen to see the current air value.
+
+The air value is calculated by dividing the scanned air blocks within the `air-distance` (default 60) with the maximum amount of possible air blocks inside this given distance. Meaning on a flat world this value `0.5`, because only about half of the air pocket is actually filled with air.
+
+But there is more to it. If the player is standing outside and can see the sky the air value will also be increased. This is done by checking if a given position can see the sky or not. All blocks within the `air-sky-distance` (default 13) are considered. If sky is detected more air blocks will be added to the air block counter (which will result in a higher air value). How many air blocks are added when there is sky is defined by the `air-sky-distance` and `air-sky-weight`.
+
+Calculation is: `(1 - (posDistance - air-sky-distance)) * air-sky-weight`.
+
+`posDistance` is the distance of the detected block that can see the sky. Seems complicated but is quite simple. Blocks closer to the player will be more weighted than blocks further away.
+
+At last this air value will be interpreted by the engine. All values below `air-min` will be considered to be `0`, all values above `air-max` will be considered `1` and all positions in between will be interpolated linear.
+
+## Sky
+
+A value that defines how close the sky is. It is `1` if the player is standing outside and `0` in a cave. `sky-distance` defines the distance at which blocks are considered. When sky is detected it is added to a counter depending on the distance: `counter += posDistance - sky-distance`.
+
+The engine then interprets this value with `sky-min-count` (below this value sky is `0`) and `sky-max-count` (above this value sky is `1`). All values in between will be interpolated linear.
 
 # Solids
 
