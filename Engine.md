@@ -84,7 +84,9 @@ The scan starts at the players location and scan through air until a block is fo
 
 ![image](https://user-images.githubusercontent.com/1353495/191936033-dcd2cd63-43eb-45bb-b0dd-30facfb175e9.png)
 
-# Blocks
+Note: This values should be tweaked carefully. It is important that you understand what they do if you change them, otherwise the system might not properly anymore.
+
+## Blocks
 
 Blocks connected to your "air pocket" are considered:
 
